@@ -3,94 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StillFrame — Pocket Scene &amp; Storyboard Deck</title>
+  <title>StillFrame Deck — Pocket Storyboard Sequencer</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <section id="landing-hero" class="hero-card" aria-label="Introduction">
-      <div class="hero-header">
-        <span class="hero-eyebrow">StillFrame Deck</span>
-        <button
-          id="hero-dismiss-btn"
-          type="button"
-          class="btn btn-icon"
-          aria-label="Dismiss introduction"
-          title="Dismiss"
-        >&times;</button>
+  <!-- 01 · Landing Page -->
+  <div id="landing-view" class="landing-view">
+    <header class="landing-header">
+      <div class="brand-lockup">
+        <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="4" width="14" height="11" rx="2"></rect>
+          <path d="M5 8H4a1 1 0 0 0-1 1v9a2 2 0 0 0 2 2h12a1 1 0 0 0 1-1v-1"></path>
+        </svg>
+        <span class="brand-name">StillFrame</span>
       </div>
-      <h2 class="hero-copy">Turn fleeting story ideas and dream cues into ordered visual storyboard cards in seconds.</h2>
-      <div class="hero-actions">
-        <button id="open-deck-btn" type="button" class="btn btn-primary">Open Storyboard Deck</button>
-      </div>
-    </section>
+      <span class="header-tag">STORYBOARD SEQUENCER</span>
+    </header>
 
-    <header class="topbar">
-      <div class="brand">
-        <h1>StillFrame</h1>
-        <p class="subtitle">Pocket Scene &amp; Storyboard Deck</p>
+    <main class="landing-main">
+      <div class="landing-copy">
+        <span class="landing-eyebrow">THE POCKET STORYBOARD TOOL</span>
+        <h1 class="landing-title">StillFrame<br>Deck</h1>
+        <p class="landing-description">
+          Turn fleeting story ideas and dream cues into ordered visual storyboard cards in seconds.
+        </p>
+        <button id="open-deck-btn" type="button" class="btn btn-primary btn-hero">
+          <span>Open Storyboard Deck</span>
+          <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+        </button>
       </div>
-      <div class="topbar-actions">
-        <span id="frame-count" class="count-pill" aria-live="polite">0 frames</span>
-        <button id="export-btn" type="button" class="btn btn-secondary">Export .md</button>
-        <button id="reset-btn" type="button" class="btn btn-secondary">Reset</button>
+
+      <div class="landing-previews" aria-hidden="true">
+        <article class="preview-card">
+          <div class="preview-frame" id="preview-frame-dusk"></div>
+          <div class="preview-meta">
+            <span>01 / DUSK</span>
+            <span>EXT. RIDGE</span>
+          </div>
+        </article>
+
+        <article class="preview-card">
+          <div class="preview-frame" id="preview-frame-lantern"></div>
+          <div class="preview-meta">
+            <span>02 / LANTERN</span>
+            <span>EXT. STATION</span>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="landing-footer">
+      <span>IDEA &rarr; BEAT &rarr; SEQUENCE</span>
+      <span>STILLFRAME DECK</span>
+    </footer>
+  </div>
+
+  <!-- 02–05 · App Shell (Main Screen, Empty, Export, Error, Mobile) -->
+  <div id="app-view" class="app-view" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="brand-home-btn" type="button" class="brand-lockup brand-button" title="Back to Landing Page">
+          <span class="brand-name">StillFrame</span>
+        </button>
+        <div class="topbar-actions">
+          <span id="frame-count" class="count-pill" aria-live="polite">0 frames</span>
+          <button id="reset-btn" type="button" class="btn btn-secondary">Reset</button>
+          <button id="export-btn" type="button" class="btn btn-secondary">Export .md</button>
+        </div>
       </div>
     </header>
 
-    <main>
-      <div id="error-alert" class="error-alert" role="alert" hidden>
-        <span id="error-alert-text" class="error-alert-text"></span>
-        <button
-          id="error-dismiss-btn"
-          type="button"
-          class="btn btn-icon"
-          aria-label="Dismiss error"
-        >&times;</button>
-      </div>
-
-      <section id="composer-section" class="composer" aria-label="Add a new scene beat">
-        <form id="beat-form" novalidate>
-          <div class="field">
-            <label for="premise-input">Premise</label>
-            <input
-              id="premise-input"
-              name="premise"
-              type="text"
-              placeholder="A courier pauses beneath a flickering awning as rain hits the glass..."
-              autocomplete="off"
-            >
+    <main class="app-main">
+      <!-- 04 · Export Loading & Finished State -->
+      <section id="export-view" class="export-view" aria-label="Export storyboard" hidden>
+        <div class="page-heading-row">
+          <div>
+            <h1 class="page-title">Export storyboard</h1>
+            <p class="page-subtitle">Save your sequence as a Markdown file.</p>
           </div>
+          <button id="export-back-btn" type="button" class="btn btn-secondary">Back to Deck</button>
+        </div>
 
-          <div class="field-row">
-            <div class="field field-mood">
-              <label for="mood-select">Mood</label>
-              <select id="mood-select" name="mood">
-                <option value="Dusk">Dusk</option>
-                <option value="Lantern">Lantern</option>
-                <option value="Overcast">Overcast</option>
-                <option value="Static">Static</option>
-              </select>
+        <div class="export-block">
+          <span class="state-label">01 / LOADING</span>
+          <div class="export-card">
+            <div class="export-card-top">
+              <span id="export-status-text" class="export-status-text">Exporting storyboard.md...</span>
+              <span id="export-percent" class="export-percent">0%</span>
             </div>
-
-            <div class="field field-note">
-              <label for="note-input">Camera Note</label>
-              <input
-                id="note-input"
-                name="note"
-                type="text"
-                placeholder="35mm handheld, slow push-in on doorway"
-                autocomplete="off"
-              >
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="export-progress-track">
+              <div id="export-progress-fill" class="progress-fill"></div>
             </div>
           </div>
+        </div>
 
-          <div class="composer-footer">
-            <button type="submit" class="btn btn-primary">+ Add Beat</button>
+        <div id="export-finished-block" class="export-block" hidden>
+          <span class="state-label">02 / FINISHED</span>
+          <div class="export-card export-finished-card">
+            <div class="check-box" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <p class="export-finished-title">Storyboard Exported!</p>
+              <p class="export-finished-file">storyboard.md</p>
+            </div>
           </div>
-        </form>
+        </div>
       </section>
 
-      <section id="deck" class="deck" aria-label="Storyboard deck"></section>
+      <!-- 02 & 03 · Main Deck + Empty State -->
+      <section id="deck-view" class="deck-view">
+        <div class="page-heading">
+          <h1 class="page-title">Storyboard</h1>
+          <p class="page-subtitle">Build your sequence one beat at a time.</p>
+        </div>
+
+        <section class="composer" aria-label="Add a scene beat">
+          <form id="beat-form" novalidate>
+            <div class="composer-grid">
+              <div class="field field-premise">
+                <label for="premise-input">Premise</label>
+                <input
+                  id="premise-input"
+                  name="premise"
+                  type="text"
+                  placeholder="Describe the scene beat"
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="field field-mood">
+                <label for="mood-select">Mood</label>
+                <select id="mood-select" name="mood">
+                  <option value="Dusk">Dusk</option>
+                  <option value="Lantern">Lantern</option>
+                  <option value="Overcast">Overcast</option>
+                  <option value="Static">Static</option>
+                </select>
+              </div>
+
+              <div class="field field-note">
+                <label for="note-input">Camera note</label>
+                <input
+                  id="note-input"
+                  name="note"
+                  type="text"
+                  placeholder="Add a shot or movement"
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="field field-submit">
+                <span class="label-spacer" aria-hidden="true">&nbsp;</span>
+                <button type="submit" class="btn btn-primary">+ Add Beat</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- 05 · Inline Error State -->
+          <div id="error-alert" class="error-card" role="alert" hidden>
+            <p id="error-alert-text" class="error-card-text">Could not save frame &mdash; enter a premise first</p>
+            <button id="error-retry-btn" type="button" class="btn btn-secondary btn-sm">Try Again</button>
+          </div>
+        </section>
+
+        <section id="deck" class="deck" aria-label="Storyboard cards"></section>
+      </section>
     </main>
   </div>
 
