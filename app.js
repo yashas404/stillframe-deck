@@ -5,10 +5,10 @@
   const VALID_MOODS = new Set(["Dusk", "Lantern", "Overcast", "Static"]);
 
   const MOOD_PROMPTS = {
-    Dusk: "dramatic dusk twilight ridge, large pale sun on horizon, cinematic monochrome film still, high contrast",
-    Lantern: "moody night station building with warm glowing window, perspective lines, atmospheric cinema still",
-    Overcast: "empty bus stop in soft falling rain under overcast sky, minimalist atmospheric cinema still",
-    Static: "gritty analog monochrome film grain, dramatic chiaroscuro horizon silhouette, cinema storyboard still",
+    Dusk: "dusk twilight lighting, deep indigo and warm amber horizon glow, dramatic shadows",
+    Lantern: "warm amber lighting, soft practical glow, deep night shadows",
+    Overcast: "soft diffused overcast daylight, cool muted slate tones, hazy atmosphere",
+    Static: "monochrome analog film grain, high contrast chiaroscuro lighting, gritty cinema texture",
   };
 
   /* Crisp monochrome SVG storyboard scenes matching the Figma frames */
@@ -215,8 +215,8 @@
 
   function buildImageUrl(beat) {
     const moodStyle = MOOD_PROMPTS[beat.mood] || MOOD_PROMPTS.Dusk;
-    const camera = beat.note && beat.note.trim() ? `, ${beat.note.trim()}` : "";
-    const prompt = `cinematic storyboard frame, ${beat.premise}${camera}, ${moodStyle}, widescreen 16:9 composition, no text, no watermark`;
+    const camera = beat.note && beat.note.trim() ? `${beat.note.trim()}, ` : "";
+    const prompt = `${beat.premise}, ${camera}${moodStyle}, cinematic film still, widescreen 16:9, highly detailed, no text, no watermark`;
     const seed = Number.isFinite(beat.seed) ? beat.seed : createSeed(beat.id);
     return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=420&nologo=true&seed=${seed}`;
   }
@@ -329,7 +329,8 @@
 
       img.addEventListener("error", () => {
         frame.classList.remove("is-loaded");
-        statusBadge.hidden = true;
+        statusBadge.textContent = "Offline fallback — click Regenerate";
+        statusBadge.hidden = false;
       });
 
       img.src = buildImageUrl(beat);
