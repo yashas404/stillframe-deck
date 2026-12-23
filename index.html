@@ -8,6 +8,23 @@
 </head>
 <body>
   <div class="app-shell">
+    <section id="landing-hero" class="hero-card" aria-label="Introduction">
+      <div class="hero-header">
+        <span class="hero-eyebrow">StillFrame Deck</span>
+        <button
+          id="hero-dismiss-btn"
+          type="button"
+          class="btn btn-icon"
+          aria-label="Dismiss introduction"
+          title="Dismiss"
+        >&times;</button>
+      </div>
+      <h2 class="hero-copy">Turn fleeting story ideas and dream cues into ordered visual storyboard cards in seconds.</h2>
+      <div class="hero-actions">
+        <button id="open-deck-btn" type="button" class="btn btn-primary">Open Storyboard Deck</button>
+      </div>
+    </section>
+
     <header class="topbar">
       <div class="brand">
         <h1>StillFrame</h1>
@@ -16,13 +33,23 @@
       <div class="topbar-actions">
         <span id="frame-count" class="count-pill" aria-live="polite">0 frames</span>
         <button id="export-btn" type="button" class="btn btn-secondary">Export .md</button>
-        <button id="reset-btn" type="button" class="btn btn-secondary btn-delete">Reset</button>
+        <button id="reset-btn" type="button" class="btn btn-secondary">Reset</button>
       </div>
     </header>
 
     <main>
-      <section class="composer" aria-label="Add a new scene beat">
-        <form id="beat-form">
+      <div id="error-alert" class="error-alert" role="alert" hidden>
+        <span id="error-alert-text" class="error-alert-text"></span>
+        <button
+          id="error-dismiss-btn"
+          type="button"
+          class="btn btn-icon"
+          aria-label="Dismiss error"
+        >&times;</button>
+      </div>
+
+      <section id="composer-section" class="composer" aria-label="Add a new scene beat">
+        <form id="beat-form" novalidate>
           <div class="field">
             <label for="premise-input">Premise</label>
             <input
@@ -30,7 +57,6 @@
               name="premise"
               type="text"
               placeholder="A courier pauses beneath a flickering awning as rain hits the glass..."
-              required
               autocomplete="off"
             >
           </div>
@@ -59,13 +85,17 @@
           </div>
 
           <div class="composer-footer">
-            <button type="submit" class="btn btn-primary">Add Beat</button>
+            <button type="submit" class="btn btn-primary">+ Add Beat</button>
           </div>
         </form>
       </section>
 
       <section id="deck" class="deck" aria-label="Storyboard deck"></section>
     </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
   </div>
 
   <script src="app.js"></script>

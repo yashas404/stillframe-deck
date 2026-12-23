@@ -4,6 +4,18 @@
   const STORAGE_KEY = "stillframe.deck.v1";
   const VALID_MOODS = new Set(["Dusk", "Lantern", "Overcast", "Static"]);
 
+  const landingHero = document.getElementById("landing-hero");
+  const heroDismissBtn = document.getElementById("hero-dismiss-btn");
+  const openDeckBtn = document.getElementById("open-deck-btn");
+
+  const errorAlert = document.getElementById("error-alert");
+  const errorAlertText = document.getElementById("error-alert-text");
+  const errorDismissBtn = document.getElementById("error-dismiss-btn");
+
+  const toastEl = document.getElementById("toast");
+  const toastText = document.getElementById("toast-text");
+
+  const composerSection = document.getElementById("composer-section");
   const beatForm = document.getElementById("beat-form");
   const premiseInput = document.getElementById("premise-input");
   const moodSelect = document.getElementById("mood-select");
@@ -13,7 +25,51 @@
   const resetBtn = document.getElementById("reset-btn");
   const deckEl = document.getElementById("deck");
 
+  let toastTimer = null;
+  let exportTimer = null;
   let deck = loadDeck();
+
+  function showError(message) {
+    errorAlertText.textContent = message;
+    errorAlert.hidden = false;
+  }
+
+  function clearError() {
+    errorAlertText.textContent = "";
+    errorAlert.hidden = true;
+  }
+
+  function showToast(message, durationMs) {
+    if (toastTimer !== null) {
+      window.clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+    toastText.textContent = message;
+    toastEl.hidden = false;
+
+    if (typeof durationMs === "number" && durationMs > 0) {
+      toastTimer = window.setTimeout(() => {
+        toastEl.hidden = true;
+        toastTimer = null;
+      }, durationMs);
+    }
+  }
+
+  function dismissHero() {
+    if (landingHero) {
+      landingHero.hidden = true;
+    }
+  }
+
+  function openStoryboardDeck() {
+    dismissHero();
+    if (composerSection && typeof composerSection.scrollIntoView === "function") {
+      composerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (premiseInput) {
+      premiseInput.focus();
+    }
+  }
 
   function loadDeck() {
     try {
@@ -30,12 +86,17 @@
           note: typeof item.note === "string" ? item.note : "",
         }));
     } catch (_err) {
+      showError("Could not read saved storyboard data from local storage.");
       return [];
     }
   }
 
   function saveDeck() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(deck));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(deck));
+    } catch (_err) {
+      showError("Could not save changes to local storage. Check available browser storage.");
+    }
   }
 
   function createId() {
@@ -70,7 +131,7 @@
       title.textContent = "Your deck is empty.";
 
       const hint = document.createElement("p");
-      hint.textContent = "Add a premise and mood above to frame your first beat.";
+      hint.textContent = "Add a premise and mood above to frame your first storyboard card.";
 
       empty.appendChild(title);
       empty.appendChild(hint);
@@ -124,7 +185,7 @@
       const editGroup = document.createElement("div");
       editGroup.className = "card-actions-group";
       editGroup.appendChild(
-        createActionButton("Edit Note", "", false, () => editNote(index))
+        createActionButton("Edit", "", false, () => editNote(index))
       );
       editGroup.appendChild(
         createActionButton("Delete", "btn-delete", false, () => deleteBeat(index))
@@ -148,9 +209,12 @@
 
     const premise = premiseInput.value.trim();
     if (!premise) {
+      showError("Please enter a scene premise before adding a beat.");
       premiseInput.focus();
       return;
     }
+
+    clearError();
 
     const mood = VALID_MOODS.has(moodSelect.value) ? moodSelect.value : "Dusk";
     const note = noteInput.value.trim();
@@ -173,6 +237,7 @@
   function moveBeat(index, delta) {
     const targetIndex = index + delta;
     if (targetIndex < 0 || targetIndex >= deck.length) return;
+    clearError();
     const temp = deck[index];
     deck[index] = deck[targetIndex];
     deck[targetIndex] = temp;
@@ -183,6 +248,7 @@
   function editNote(index) {
     const beat = deck[index];
     if (!beat) return;
+    clearError();
     const updated = window.prompt("Update camera note:", beat.note);
     if (updated === null) return;
     beat.note = updated.trim();
@@ -192,42 +258,92 @@
 
   function deleteBeat(index) {
     if (index < 0 || index >= deck.length) return;
+    clearError();
     deck.splice(index, 1);
     saveDeck();
     renderDeck();
   }
 
   function exportMarkdown() {
-    const lines = ["# Storyboard"];
+    if (deck.length === 0) {
+      showError("Add at least one storyboard beat before exporting.");
+      premiseInput.focus();
+      return;
+    }
 
-    deck.forEach((beat, index) => {
-      lines.push("");
-      lines.push(`## Scene ${index + 1} (${beat.mood})`);
-      lines.push(beat.premise);
-      if (beat.note.trim()) {
-        lines.push("");
-        lines.push(`*Camera:* ${beat.note.trim()}`);
+    clearError();
+    if (exportTimer !== null) {
+      window.clearTimeout(exportTimer);
+      exportTimer = null;
+    }
+
+    exportBtn.disabled = true;
+    showToast("Exporting storyboard.md...", 0);
+
+    exportTimer = window.setTimeout(() => {
+      try {
+        const lines = ["# Storyboard"];
+
+        deck.forEach((beat, index) => {
+          lines.push("");
+          lines.push(`## Scene ${index + 1} (${beat.mood})`);
+          lines.push(beat.premise);
+          if (beat.note.trim()) {
+            lines.push("");
+            lines.push(`*Camera:* ${beat.note.trim()}`);
+          }
+        });
+
+        const markdown = `${lines.join("\n")}\n`;
+        const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "storyboard.md";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast("Finished: storyboard.md downloaded.", 3000);
+      } catch (_err) {
+        toastEl.hidden = true;
+        showError("Export failed. Please try again.");
+      } finally {
+        exportBtn.disabled = false;
+        exportTimer = null;
       }
-    });
-
-    const markdown = `${lines.join("\n")}\n`;
-    const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "storyboard.md";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    }, 250);
   }
 
   function resetDeck() {
     if (!window.confirm("Clear all beats from your storyboard deck?")) return;
+    clearError();
     deck = [];
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (_err) {
+      showError("Could not clear local storage.");
+    }
     renderDeck();
+    showToast("Deck cleared.", 2200);
   }
+
+  if (heroDismissBtn) {
+    heroDismissBtn.addEventListener("click", dismissHero);
+  }
+  if (openDeckBtn) {
+    openDeckBtn.addEventListener("click", openStoryboardDeck);
+  }
+  if (errorDismissBtn) {
+    errorDismissBtn.addEventListener("click", clearError);
+  }
+
+  premiseInput.addEventListener("input", () => {
+    if (!errorAlert.hidden && premiseInput.value.trim().length > 0) {
+      clearError();
+    }
+  });
 
   beatForm.addEventListener("submit", addBeat);
   exportBtn.addEventListener("click", exportMarkdown);
