@@ -10,6 +10,7 @@
   const noteInput = document.getElementById("note-input");
   const frameCountEl = document.getElementById("frame-count");
   const exportBtn = document.getElementById("export-btn");
+  const resetBtn = document.getElementById("reset-btn");
   const deckEl = document.getElementById("deck");
 
   let deck = loadDeck();
@@ -221,8 +222,16 @@
     URL.revokeObjectURL(url);
   }
 
+  function resetDeck() {
+    if (!window.confirm("Clear all beats from your storyboard deck?")) return;
+    deck = [];
+    localStorage.removeItem(STORAGE_KEY);
+    renderDeck();
+  }
+
   beatForm.addEventListener("submit", addBeat);
   exportBtn.addEventListener("click", exportMarkdown);
+  resetBtn.addEventListener("click", resetDeck);
 
   renderDeck();
 })();
