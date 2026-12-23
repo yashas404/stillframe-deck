@@ -1,0 +1,391 @@
+:root {
+  --bg: #14110f;
+  --panel: #1f1a17;
+  --panel-elevated: #26201c;
+  --border: #362e29;
+  --text: #f3ece4;
+  --muted: #a6998c;
+  --accent: #e09f5a;
+  --accent-hover: #ebb070;
+  --accent-ink: #1a130c;
+  --danger-hover: #c96452;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  padding: 36px 20px 64px;
+}
+
+.app-shell {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(224, 159, 90, 0.1);
+  border: 1px solid rgba(224, 159, 90, 0.28);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Composer */
+.composer {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]::placeholder {
+  color: #6e635a;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(224, 159, 90, 0.2);
+}
+
+select {
+  cursor: pointer;
+}
+
+.composer-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--panel);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--panel-elevated);
+  border-color: var(--muted);
+}
+
+.btn-card {
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-color: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.btn-card:hover:not(:disabled) {
+  color: var(--text);
+  background-color: var(--panel-elevated);
+  border-color: #52463e;
+}
+
+.btn-delete:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--danger-hover);
+  background-color: rgba(201, 100, 82, 0.18);
+}
+
+/* Deck */
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.empty-state {
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.empty-state .empty-title {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+/* Beat card */
+.beat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card-frame {
+  position: relative;
+  aspect-ratio: 16 / 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #2a221d, #191411);
+}
+
+/* Mood gradients */
+.card-frame.mood-dusk {
+  background: linear-gradient(160deg, #1b1726 0%, #432a33 48%, #a65c3e 84%, #e09f5a 100%);
+}
+
+.card-frame.mood-lantern {
+  background: radial-gradient(circle at 72% 38%, rgba(224, 159, 90, 0.72) 0%, rgba(140, 74, 34, 0.55) 38%, #1e1612 85%),
+    linear-gradient(135deg, #1b1410 0%, #2d1f16 100%);
+}
+
+.card-frame.mood-overcast {
+  background: linear-gradient(170deg, #242628 0%, #3d3e40 50%, #5c5752 85%, #7b736c 100%);
+}
+
+.card-frame.mood-static {
+  background: repeating-linear-gradient(
+      0deg,
+      rgba(243, 236, 228, 0.03) 0px,
+      rgba(243, 236, 228, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(135deg, #1b1a19 0%, #2e2a27 52%, #47413c 100%);
+}
+
+.card-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 17, 15, 0.72) 0%, rgba(20, 17, 15, 0.08) 58%, transparent 100%);
+  pointer-events: none;
+}
+
+.frame-index,
+.frame-mood {
+  position: relative;
+  z-index: 1;
+}
+
+.frame-index {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.frame-mood {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: rgba(20, 17, 15, 0.55);
+  border: 1px solid rgba(243, 236, 228, 0.22);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card-body {
+  padding: 18px 20px 16px;
+}
+
+.card-premise {
+  margin: 0 0 10px;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--text);
+  word-wrap: break-word;
+}
+
+.card-note {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  word-wrap: break-word;
+}
+
+.card-note.is-empty {
+  font-style: italic;
+  color: #6e635a;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.card-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 24px 14px 48px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .card-frame {
+    padding: 12px 14px;
+  }
+
+  .frame-index {
+    font-size: 1.3rem;
+  }
+}

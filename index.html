@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StillFrame — Pocket Scene &amp; Storyboard Deck</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>StillFrame</h1>
+        <p class="subtitle">Pocket Scene &amp; Storyboard Deck</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="frame-count" class="count-pill" aria-live="polite">0 frames</span>
+        <button id="export-btn" type="button" class="btn btn-secondary">Export .md</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="composer" aria-label="Add a new scene beat">
+        <form id="beat-form">
+          <div class="field">
+            <label for="premise-input">Premise</label>
+            <input
+              id="premise-input"
+              name="premise"
+              type="text"
+              placeholder="A courier pauses beneath a flickering awning as rain hits the glass..."
+              required
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="field-row">
+            <div class="field field-mood">
+              <label for="mood-select">Mood</label>
+              <select id="mood-select" name="mood">
+                <option value="Dusk">Dusk</option>
+                <option value="Lantern">Lantern</option>
+                <option value="Overcast">Overcast</option>
+                <option value="Static">Static</option>
+              </select>
+            </div>
+
+            <div class="field field-note">
+              <label for="note-input">Camera Note</label>
+              <input
+                id="note-input"
+                name="note"
+                type="text"
+                placeholder="35mm handheld, slow push-in on doorway"
+                autocomplete="off"
+              >
+            </div>
+          </div>
+
+          <div class="composer-footer">
+            <button type="submit" class="btn btn-primary">Add Beat</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="deck" class="deck" aria-label="Storyboard deck"></section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
